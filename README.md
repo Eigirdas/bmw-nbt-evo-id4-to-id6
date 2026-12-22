@@ -1,106 +1,78 @@
-\# BMW NBT Evo ID4 to ID6 Light
-
-
+# BMW NBT Evo ID4 to ID6 Light
 
 An independent, community-driven project documenting the conversion of BMW NBT Evo ID4 head units to ID5 and ID6 Light, including native wireless Apple CarPlay, fullscreen CarPlay, firmware recovery and iDrive customisations.
 
-
-
 The goal is to provide a reproducible conversion procedure, simplify firmware preparation, document hardware compatibility, explain common failures and collect tested solutions from the BMW community.
-
-
 
 This project was created after successfully converting an original 2 GB NBT Evo ID4 head unit installed in a 2016 BMW F31.
 
+## Project Status
 
+**Work in progress — initial conversion successfully completed.**
 
-\## Project Status
+### Successfully tested
 
+- ID4 to ID5 firmware conversion
 
+- ID6 Light interface
 
-\*\*Work in progress — initial conversion successfully completed.\*\*
+- Original APIX1 8.8-inch display
 
+- Native wireless Apple CarPlay
 
+- Fullscreen Apple CarPlay
 
-\### Successfully tested
+- Firmware recovery following a failed activation procedure
 
+- iDriveDeck applications
 
+- Custom vehicle image in the iDrive interface
 
-\- ID4 to ID5 firmware conversion
+### Planned development
 
-\- ID6 Light interface
+- Complete step-by-step conversion guide
 
-\- Original APIX1 8.8-inch display
+- Hardware and firmware compatibility database
 
-\- Native wireless Apple CarPlay
+- Open-source ID5/ID6 PSdZData Extractor
 
-\- Fullscreen Apple CarPlay
+- Research into coding authorisation and FSC handling
 
-\- Firmware recovery following a failed activation procedure
-
-\- iDriveDeck applications
-
-\- Custom vehicle image in the iDrive interface
-
-
-
-\### Planned development
-
-
-
-\- Complete step-by-step conversion guide
-
-\- Hardware and firmware compatibility database
-
-\- Open-source ID5/ID6 PSdZData Extractor
-
-\- Research into coding authorisation and FSC handling
-
-\- Support for additional firmware versions and hardware revisions
-
-
+- Support for additional firmware versions and hardware revisions
 
 The documentation is being developed from actual programming sessions, saved diagnostic logs, original vehicle backups and successful recovery procedures.
 
+## Table of Contents
 
+- [Tested Hardware](#tested-hardware)
 
-\## Table of Contents
+- [Required Software](#required-software)
 
+- [Required Hardware](#required-hardware)
 
+- [Firmware Package](#firmware-package)
 
-\- \[Tested Hardware](#tested-hardware)
+- [Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor)
 
-\- \[Required Software](#required-software)
+- [Coding Unlock and FSC Requirements](#coding-unlock-and-fsc-requirements)
 
-\- \[Required Hardware](#required-hardware)
+- [Third-Party Activation Resources](#third-party-activation-resources)
 
-\- \[Firmware Package](#firmware-package)
+- [Conversion Overview](#conversion-overview)
 
-\- \[Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor)
+- [Documentation Roadmap](#documentation-roadmap)
 
-\- \[Coding Unlock and FSC Requirements](#coding-unlock-and-fsc-requirements)
+- [Known Limitations](#known-limitations)
 
-\- \[Third-Party Activation Resources](#third-party-activation-resources)
+- [Open Research](#open-research)
 
-\- \[Conversion Overview](#conversion-overview)
+- [Community Contributions](#community-contributions)
 
-\- \[Documentation Roadmap](#documentation-roadmap)
+- [Related Projects](#related-projects)
 
-\- \[Known Limitations](#known-limitations)
+- [Disclaimer](#disclaimer)
 
-\- \[Open Research](#open-research)
-
-\- \[Community Contributions](#community-contributions)
-
-\- \[Related Projects](#related-projects)
-
-\- \[Disclaimer](#disclaimer)
-
-
-
-\## Tested Hardware
-
-
+## Tested Hardware
 
 | Parameter | Value |
 
@@ -116,21 +88,21 @@ The documentation is being developed from actual programming sessions, saved dia
 
 | RAM | 2 GB |
 
-| HWEL | 000022E3\_001\_002\_003 |
+| HWEL | 000022E3_001_002_003 |
 
-| Original BTLD | 00001FFD\_001\_056\_001 |
+| Original BTLD | 00001FFD_001_056_001 |
 
-| Original CAFD | 00001EF6\_006\_025\_106 |
+| Original CAFD | 00001EF6_006_025_106 |
 
 | Shipment I-Step | F020-16-03-504 |
 
 | Target I-Step | F020-18-03-520 |
 
-| Target firmware | NBTevo\_N18032I |
+| Target firmware | NBTevo_N18032I |
 
-| Target BTLD | 00001FFD\_006\_016\_002 |
+| Target BTLD | 00001FFD_006_016_002 |
 
-| Target CAFD | 00001EF6\_006\_031\_014 |
+| Target CAFD | 00001EF6_006_031_014 |
 
 | Display | 8.8-inch APIX1 |
 
@@ -138,15 +110,9 @@ The documentation is being developed from actual programming sessions, saved dia
 
 | Final interface | ID6 Light |
 
-
-
 Other hardware revisions and firmware versions may be compatible but have not yet been verified by this project.
 
-
-
-\## Required Software
-
-
+## Required Software
 
 | Software | Purpose |
 
@@ -170,101 +136,65 @@ Other hardware revisions and firmware versions may be compatible but have not ye
 
 | 7-Zip | Firmware archive extraction |
 
-
-
 Two separate E-Sys installations were used during the successful conversion.
-
-
 
 E-Sys 3.27.1 was used with the older programming dataset, while E-Sys 3.40.2 was used with modern PSdZData for subsequent coding.
 
-
-
 Standard PSdZData Lite alone is not sufficient for firmware flashing.
 
+## Required Hardware
 
+- Windows laptop
 
-\## Required Hardware
+- BMW ENET cable
 
+- Suitable regulated automotive programming power supply
 
+- Reliable laptop power supply
 
-\- Windows laptop
+- Compatible NBT Evo head unit
 
-\- BMW ENET cable
+- Wi-Fi antenna for wireless Apple CarPlay
 
-\- Suitable regulated automotive programming power supply
-
-\- Reliable laptop power supply
-
-\- Compatible NBT Evo head unit
-
-\- Wi-Fi antenna for wireless Apple CarPlay
-
-\- Sufficient available disk space
-
-
+- Sufficient available disk space
 
 An ICOM interface was not required for our tested conversion.
 
-
-
-\## Firmware Package
-
-
+## Firmware Package
 
 One of the biggest difficulties when converting an NBT Evo ID4 head unit is obtaining the correct programming dataset.
 
-
-
 The successful conversion documented by this project used a reduced NBT Evo-specific March 2018 PSdZData package rather than a complete PSdZData installation.
 
-
-
-\### Tested archive
-
-
+### Tested archive
 
 | Property | Value |
 
 |---|---|
 
-| Filename | NBT\_EVO\_ID4\_TO\_ID5\_PSDZ.7z |
+| Filename | NBT_EVO_ID4_TO_ID5_PSDZ.7z |
 
 | Compressed size | Approximately 6.20 GB |
 
 | Target I-Step | F020-18-03-520 |
 
-| Target firmware | NBTevo\_N18032I |
+| Target firmware | NBTevo_N18032I |
 
 | Tested E-Sys version | 3.27.1 |
 
 | Status | Successfully tested on the hardware listed above |
 
-
-
-\### Firmware availability
-
-
+### Firmware availability
 
 The original working programming package has been preserved for reference, research and future testing.
 
-
-
 Public redistribution availability is pending confirmation of the applicable permissions.
-
-
 
 Rather than relying exclusively on temporary firmware download links, this project plans to develop an open-source extraction tool capable of generating reduced NBT Evo programming datasets from existing Full PSdZData archives.
 
+See the [Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor) section for further information.
 
-
-See the \[Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor) section for further information.
-
-
-
-\### SHA256 checksum
-
-
+### SHA256 checksum
 
 ```text
 
@@ -272,89 +202,55 @@ See the \[Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor
 
 ```
 
-
-
 The checksum identifies the specific archived programming package used as our reference.
-
-
 
 Windows PowerShell:
 
-
-
 ```powershell
 
-Get-FileHash -LiteralPath ".\\NBT\_EVO\_ID4\_TO\_ID5\_PSDZ.7z" -Algorithm SHA256
+Get-FileHash -LiteralPath ".\\NBT_EVO_ID4_TO_ID5_PSDZ.7z" -Algorithm SHA256
 
 ```
 
-
-
 A matching checksum verifies archive integrity, not hardware compatibility.
-
-
 
 Independently reconstructed datasets may have different archive checksums. Individual file manifests will be used to validate future extractor-generated datasets.
 
-
-
-\### Dataset organisation
-
-
+### Dataset organisation
 
 Keep the older programming dataset separate from modern PSdZData used for coding.
 
-
-
 Example directory structure:
-
-
 
 ```text
 
 C:\\BMW\\
 
-&#x20;   PSdZ\_2018\\
+&#x20;   PSdZ_2018\\
 
 &#x20;       psdzdata\\
 
-&#x20;   PSdZ\_Modern\\
+&#x20;   PSdZ_Modern\\
 
 &#x20;       psdzdata\\
 
-&#x20;   Vehicle\_Backups\\
+&#x20;   Vehicle_Backups\\
 
 ```
 
-
-
 Do not blindly merge different PSdZData versions.
-
-
 
 The exact target SVT and TAL must be generated and verified for the individual head unit.
 
+## Planned ID5/ID6 PSdZData Extractor
 
-
-\## Planned ID5/ID6 PSdZData Extractor
-
-
-
-\*\*Development status: Planned\*\*
-
-
+**Development status: Planned**
 
 One of the long-term objectives of this project is to simplify firmware preparation for NBT Evo conversions.
 
-
-
 We plan to develop an open-source Python tool that allows users to generate reduced, NBT Evo-specific programming datasets from their existing Full PSdZData archives.
 
-
-
-\### Proposed workflow
-
-
+### Proposed workflow
 
 ```text
 
@@ -392,99 +288,65 @@ E-Sys compatibility and availability checks
 
 ```
 
+### Planned features
 
+- Scan Full PSdZData archives without extracting the entire dataset.
 
-\### Planned features
+- Identify available NBT Evo firmware versions.
 
+- Identify relevant HWEL, BTLD, SWFL, IBAD and CAFD identifiers.
 
+- Resolve required programming metadata and dependencies.
 
-\- Scan Full PSdZData archives without extracting the entire dataset.
+- Generate reduced E-Sys-compatible programming datasets.
 
-\- Identify available NBT Evo firmware versions.
+- Support multiple firmware versions and hardware revisions.
 
-\- Identify relevant HWEL, BTLD, SWFL, IBAD and CAFD identifiers.
+- Generate SHA256 file manifests.
 
-\- Resolve required programming metadata and dependencies.
+- Report missing programming files and dependencies.
 
-\- Generate reduced E-Sys-compatible programming datasets.
+- Provide firmware comparison functionality.
 
-\- Support multiple firmware versions and hardware revisions.
+- Provide a simple graphical interface in a future release.
 
-\- Generate SHA256 file manifests.
+### Initial development resources
 
-\- Report missing programming files and dependencies.
+- Successfully tested March 2018 ID5 programming dataset.
 
-\- Provide firmware comparison functionality.
+- Full PSdZData 4.22.31 archive.
 
-\- Provide a simple graphical interface in a future release.
+- Original and target firmware identifiers.
 
+- Saved programming logs.
 
+- Saved SVT and TAL files.
 
-\### Initial development resources
-
-
-
-\- Successfully tested March 2018 ID5 programming dataset.
-
-\- Full PSdZData 4.22.31 archive.
-
-\- Original and target firmware identifiers.
-
-\- Saved programming logs.
-
-\- Saved SVT and TAL files.
-
-\- Original vehicle coding backups.
-
-
+- Original vehicle coding backups.
 
 The existing March 2018 programming package will serve as the reference dataset for validating the extractor.
 
-
-
 The availability of all required historical firmware files and dependencies within Full PSdZData 4.22.31 has not yet been established.
 
-
-
-\### Development priorities
-
-
+### Development priorities
 
 Development will begin after the complete ID4-to-ID6 conversion guide has been published.
 
-
-
 The initial objective is to reproduce a known working programming dataset before expanding support to additional firmware versions.
-
-
 
 The tool will not automatically flash a head unit. Generated datasets must still undergo hardware compatibility, dependency and programming availability checks in E-Sys.
 
-
-
 Users will supply their own legitimately obtained PSdZData.
-
-
 
 Community contributions and additional tested firmware profiles will be welcome.
 
-
-
-\## Coding Unlock and FSC Requirements
-
-
+## Coding Unlock and FSC Requirements
 
 Firmware programming, coding authorisation and FSC feature activation are separate operations.
 
-
-
 Successfully flashing ID5 firmware does not automatically guarantee that the head unit can be VO coded or that licensed features will be available.
 
-
-
 During our tested conversion:
-
-
 
 1\. The original ID4 firmware was replaced with compatible ID5 firmware.
 
@@ -498,89 +360,55 @@ During our tested conversion:
 
 6\. ID6 Light and native wireless Apple CarPlay were subsequently configured.
 
-
-
 The exact role of each activation component has not yet been independently established.
-
-
 
 A dedicated guide will document:
 
+- Coding unlock requirements
 
+- VO coding restrictions
 
-\- Coding unlock requirements
+- CAFD installation
 
-\- VO coding restrictions
+- FSC status verification
 
-\- CAFD installation
+- Successful coding procedures
 
-\- FSC status verification
+- Observed activation problems
 
-\- Successful coding procedures
-
-\- Observed activation problems
-
-\- Firmware recovery
-
-
+- Firmware recovery
 
 The long-term objective is to better understand these mechanisms and reduce reliance on undocumented commercial procedures.
 
-
-
-\## Third-Party Activation Resources
-
-
+## Third-Party Activation Resources
 
 Independent BMW coding communities discuss coding fixes, FSC activation and NBT Evo conversions.
 
-
-
 Relevant communities include:
 
+- [BimmerScene](https://www.bimmerscene.com/)
 
+- [CarTechnology](https://cartechnology.co.uk/)
 
-\- \[BimmerScene](https://www.bimmerscene.com/)
+- [Bimmerpost](https://www.bimmerpost.com/)
 
-\- \[CarTechnology](https://cartechnology.co.uk/)
+### Relevant discussions
 
-\- \[Bimmerpost](https://www.bimmerpost.com/)
+- [NBT Evo ID4 to ID5 conversion discussion — CarTechnology](https://cartechnology.co.uk/showthread.php?tid=44808)
 
-
-
-\### Relevant discussions
-
-
-
-\- \[NBT Evo ID4 to ID5 conversion discussion — CarTechnology](https://cartechnology.co.uk/showthread.php?tid=44808)
-
-\- \[NBT Evo flashing and recovery discussion — Bimmerpost](https://f22.bimmerpost.com/forums/showthread/2175475/nbt-evo-flashing-stuck-with-blue-screen)
-
-
+- [NBT Evo flashing and recovery discussion — Bimmerpost](https://f22.bimmerpost.com/forums/showthread/2175475/nbt-evo-flashing-stuck-with-blue-screen)
 
 This project is not affiliated with, sponsored by, or commercially associated with these forums or their activation providers.
 
-
-
 References are provided for informational and research purposes only.
-
-
 
 We do not guarantee the reliability, compatibility or safety of third-party activation packages.
 
-
-
 Users are responsible for obtaining appropriate authorisation and feature licences.
 
-
-
-\## Conversion Overview
-
-
+## Conversion Overview
 
 The following workflow summarises the successful conversion.
-
-
 
 1\. Identify the original head unit hardware and software.
 
@@ -614,159 +442,115 @@ The following workflow summarises the successful conversion.
 
 16\. Perform final vehicle diagnostics.
 
-
-
-The initial firmware flash on the tested vehicle took approximately \*\*46 minutes\*\*.
-
-
+The initial firmware flash on the tested vehicle took approximately **46 minutes**.
 
 ID6 Light was configured through coding after installing compatible ID5 firmware. A separate ID6 firmware flash was not required.
 
+## Documentation Roadmap
 
+### Phase 1 — Preparation
 
-\## Documentation Roadmap
+- [ ] Hardware identification and compatibility
 
+- [ ] Obtaining compatible programming data
 
+- [ ] Obtaining coding unlock and FSC activation
 
-\### Phase 1 — Preparation
+- [ ] Installing and configuring E-Sys
 
+- [ ] Preparing the vehicle for programming
 
+- [ ] Original vehicle backups
 
-\- \[ ] Hardware identification and compatibility
+### Phase 2 — Firmware Programming
 
-\- \[ ] Obtaining compatible programming data
+- [ ] Preparing the ID5 programming dataset
 
-\- \[ ] Obtaining coding unlock and FSC activation
+- [ ] Target SVT generation
 
-\- \[ ] Installing and configuring E-Sys
+- [ ] Hardware identifier verification
 
-\- \[ ] Preparing the vehicle for programming
+- [ ] TAL generation
 
-\- \[ ] Original vehicle backups
+- [ ] TAL processing and firmware flashing
 
+- [ ] Post-flash firmware verification
 
+### Phase 3 — Coding and Activation
 
-\### Phase 2 — Firmware Programming
+- [ ] Coding unlock and VO coding
 
+- [ ] CAFD installation
 
+- [ ] APIX1 display compatibility
 
-\- \[ ] Preparing the ID5 programming dataset
+- [ ] ID6 Light configuration
 
-\- \[ ] Target SVT generation
+- [ ] FSC status verification
 
-\- \[ ] Hardware identifier verification
+- [ ] Native wireless Apple CarPlay
 
-\- \[ ] TAL generation
+- [ ] Fullscreen Apple CarPlay
 
-\- \[ ] TAL processing and firmware flashing
+### Phase 4 — Recovery and Diagnostics
 
-\- \[ ] Post-flash firmware verification
+- [ ] Failed activation recovery
 
+- [ ] Unknown firmware identifiers
 
+- [ ] NO SIGNAL display recovery
 
-\### Phase 3 — Coding and Activation
+- [ ] CAFD coding failures
 
+- [ ] Final ISTA diagnostics
 
+### Phase 5 — Optional Customisations
 
-\- \[ ] Coding unlock and VO coding
+- [ ] iDriveDeck applications
 
-\- \[ ] CAFD installation
+- [ ] Custom vehicle image
 
-\- \[ ] APIX1 display compatibility
+- [ ] Additional iDrive customisations
 
-\- \[ ] ID6 Light configuration
+### Phase 6 — PSdZData Extractor
 
-\- \[ ] FSC status verification
+- [ ] Analyse the successfully tested March 2018 dataset
 
-\- \[ ] Native wireless Apple CarPlay
+- [ ] Generate reference file and checksum manifests
 
-\- \[ ] Fullscreen Apple CarPlay
+- [ ] Analyse Full PSdZData archive structure
 
+- [ ] Identify firmware and metadata dependencies
 
+- [ ] Develop Python extraction tool
 
-\### Phase 4 — Recovery and Diagnostics
+- [ ] Validate generated datasets in E-Sys
 
+- [ ] Add additional ID5/ID6 firmware profiles
 
+- [ ] Develop graphical user interface
 
-\- \[ ] Failed activation recovery
+- [ ] Publish extractor documentation
 
-\- \[ ] Unknown firmware identifiers
+### Phase 7 — Community Research
 
-\- \[ ] NO SIGNAL display recovery
+- [ ] Hardware compatibility matrix
 
-\- \[ ] CAFD coding failures
+- [ ] Firmware compatibility matrix
 
-\- \[ ] Final ISTA diagnostics
+- [ ] Newer firmware testing
 
+- [ ] Long-term stability reports
 
+- [ ] Open-source tools and research findings
 
-\### Phase 5 — Optional Customisations
-
-
-
-\- \[ ] iDriveDeck applications
-
-\- \[ ] Custom vehicle image
-
-\- \[ ] Additional iDrive customisations
-
-
-
-\### Phase 6 — PSdZData Extractor
-
-
-
-\- \[ ] Analyse the successfully tested March 2018 dataset
-
-\- \[ ] Generate reference file and checksum manifests
-
-\- \[ ] Analyse Full PSdZData archive structure
-
-\- \[ ] Identify firmware and metadata dependencies
-
-\- \[ ] Develop Python extraction tool
-
-\- \[ ] Validate generated datasets in E-Sys
-
-\- \[ ] Add additional ID5/ID6 firmware profiles
-
-\- \[ ] Develop graphical user interface
-
-\- \[ ] Publish extractor documentation
-
-
-
-\### Phase 7 — Community Research
-
-
-
-\- \[ ] Hardware compatibility matrix
-
-\- \[ ] Firmware compatibility matrix
-
-\- \[ ] Newer firmware testing
-
-\- \[ ] Long-term stability reports
-
-\- \[ ] Open-source tools and research findings
-
-
-
-\## Known Limitations
-
-
+## Known Limitations
 
 The tested head unit has 2 GB of RAM.
 
-
-
 Newer firmware versions may introduce stability or performance issues on this hardware. Long-term stability has not yet been established.
 
-
-
 The original APIX1 display works, but the tested vehicle retains the following diagnostic fault:
-
-
 
 ```text
 
@@ -774,113 +558,75 @@ B7F8CA - CID version not compatible
 
 ```
 
-
-
 Compatibility with other head unit hardware revisions, firmware versions and displays must be verified individually.
-
-
 
 The tested configuration was primarily intended for Apple CarPlay. Full validation of every original navigation and connected-service feature has not been performed.
 
-
-
 The proposed PSdZData Extractor is not yet available.
 
-
-
-\## Open Research
-
-
+## Open Research
 
 We welcome independent research into NBT Evo hardware, firmware, diagnostics and coding.
 
-
-
 Areas of interest include:
 
+- Coding authorisation and VO coding restrictions
 
+- FSC validation and certificate handling
 
-\- Coding authorisation and VO coding restrictions
+- Firmware compatibility across hardware revisions
 
-\- FSC validation and certificate handling
+- Differences between ID4, ID5 and ID6
 
-\- Firmware compatibility across hardware revisions
+- Display compatibility
 
-\- Differences between ID4, ID5 and ID6
+- Firmware recovery mechanisms
 
-\- Display compatibility
+- PSdZData structure and programming dependencies
 
-\- Firmware recovery mechanisms
+- Open-source diagnostic and coding tools
 
-\- PSdZData structure and programming dependencies
-
-\- Open-source diagnostic and coding tools
-
-\- Stability of newer firmware on 2 GB head units
-
-
+- Stability of newer firmware on 2 GB head units
 
 Our objective is to develop reproducible, independently verifiable methods and improve the community's understanding of these systems.
 
-
-
 Anonymised diagnostic data, firmware identifiers, checksums and technical observations may be made available to support legitimate research.
-
-
 
 Researchers interested in collaborating can open a GitHub issue or submit a pull request.
 
-
-
 Private vehicle identifiers, activation credentials and sensitive vehicle backups will not be published without appropriate authorisation.
 
-
-
-\## Community Contributions
-
-
+## Community Contributions
 
 Contributions are welcome.
 
-
-
 This project is not intended to be limited to a single vehicle or firmware version.
-
-
 
 We are particularly interested in:
 
+- Successfully tested hardware revisions
 
+- Compatible newer firmware versions
 
-\- Successfully tested hardware revisions
+- Alternative SVT and TAL generation methods
 
-\- Compatible newer firmware versions
+- Stability reports from 2 GB head units
 
-\- Alternative SVT and TAL generation methods
+- Display compatibility solutions
 
-\- Stability reports from 2 GB head units
+- Recovery procedures
 
-\- Display compatibility solutions
+- Reproducible coding methods
 
-\- Recovery procedures
+- PSdZData extraction and dependency resolution
 
-\- Reproducible coding methods
+- Open-source tools
 
-\- PSdZData extraction and dependency resolution
+- Corrections and improvements to the documentation
 
-\- Open-source tools
-
-\- Corrections and improvements to the documentation
-
-
-
-\### Reporting a conversion
-
-
+### Reporting a conversion
 
 When reporting a successful or unsuccessful conversion, please include:
-
-
 
 | Information | Description |
 
@@ -912,103 +658,63 @@ When reporting a successful or unsuccessful conversion, please include:
 
 | Stability | Reboots, crashes or other issues |
 
-
-
 Please remove VINs, private activation codes and personal information from screenshots and diagnostic logs.
-
-
 
 Both successful and unsuccessful conversion reports are valuable.
 
+### Contributing to the project
 
+- Open an issue to report a conversion result or technical problem.
 
-\### Contributing to the project
+- Submit a pull request to improve the documentation.
 
+- Share verified firmware compatibility information.
 
+- Contribute to the planned PSdZData Extractor.
 
-\- Open an issue to report a conversion result or technical problem.
-
-\- Submit a pull request to improve the documentation.
-
-\- Share verified firmware compatibility information.
-
-\- Contribute to the planned PSdZData Extractor.
-
-\- Document unsuccessful experiments and recovery procedures.
-
-
+- Document unsuccessful experiments and recovery procedures.
 
 The objective is to build a reliable knowledge base that benefits the entire NBT Evo community.
 
-
-
-\## Related Projects
-
-
+## Related Projects
 
 The following independent community projects may be useful for NBT Evo research and customisation:
-
-
 
 | Project | Area |
 
 |---|---|
 
-| \[NBT Evo CarPlay Advanced](https://github.com/st1ng/nbtevo-carplay-advanced) | CarPlay customisation |
+| [NBT Evo CarPlay Advanced](https://github.com/st1ng/nbtevo-carplay-advanced) | CarPlay customisation |
 
-| \[NBT Evo Reversing](https://github.com/vandelayautollc/nbt-evo-reversing) | Firmware research |
+| [NBT Evo Reversing](https://github.com/vandelayautollc/nbt-evo-reversing) | Firmware research |
 
-| \[NBT Evo Toolkit](https://github.com/vandelayautollc/nbt-evo-toolkit) | NBT Evo utilities |
+| [NBT Evo Toolkit](https://github.com/vandelayautollc/nbt-evo-toolkit) | NBT Evo utilities |
 
-| \[nbtcode / evocode](https://github.com/FreZZZeR/evocode) | Coding research |
+| [nbtcode / evocode](https://github.com/FreZZZeR/evocode) | Coding research |
 
-| \[ID6 Apps](https://github.com/inotbarnacle/ID6\_apps\_prerelease) | iDrive applications |
+| [ID6 Apps](https://github.com/inotbarnacle/ID6_apps_prerelease) | iDrive applications |
 
-| \[Max Screen NBT](https://github.com/kdrcoding/max-screen-nbt) | Display customisation |
-
-
+| [Max Screen NBT](https://github.com/kdrcoding/max-screen-nbt) | Display customisation |
 
 Their inclusion does not imply that every tool has been tested or is required for the conversion.
 
-
-
 Always verify compatibility before modifying a head unit.
 
-
-
-\## Disclaimer
-
-
+## Disclaimer
 
 This is an independent community project and is not affiliated with BMW AG or any commercial coding or activation provider.
 
-
-
 Firmware programming can permanently damage a head unit if performed incorrectly.
-
-
 
 Always verify hardware compatibility, maintain stable power and preserve original vehicle backups.
 
-
-
 The documentation describes observations from specific tested hardware and software configurations. Results may differ on other vehicles.
-
-
 
 This repository does not directly distribute proprietary BMW firmware, commercial activation packages or private vehicle credentials.
 
-
-
 The planned PSdZData Extractor is intended to process firmware data supplied by the user.
-
-
 
 BMW, BMW iDrive, NBT Evo, Apple CarPlay and other referenced names and trademarks belong to their respective owners. They are used solely for identification, compatibility information, technical documentation and research purposes. Their use does not imply affiliation, sponsorship, authorisation or endorsement.
 
-
-
 All modifications are performed at your own risk.
-
-
 

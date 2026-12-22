@@ -1,0 +1,18 @@
+﻿# Private vehicle data
+*.fsc
+*.ncd
+*.est
+*.log
+
+# Proprietary firmware and binaries
+*.7z
+*.rar
+*.zip
+*.bin
+*.exe
+psdzdata/
+
+# Credentials
+.env
+*password*
+*private*

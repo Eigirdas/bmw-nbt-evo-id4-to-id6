@@ -1004,5 +1004,11 @@ The planned PSdZData Extractor is intended to process firmware data supplied by 
 
 
 
+BMW, BMW iDrive, NBT Evo, Apple CarPlay and other referenced names and trademarks belong to their respective owners. They are used solely for identification, compatibility information, technical documentation and research purposes. Their use does not imply affiliation, sponsorship, authorisation or endorsement.
+
+
+
 All modifications are performed at your own risk.
+
+
 

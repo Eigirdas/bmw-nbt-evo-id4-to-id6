@@ -1,4 +1,26 @@
-# BMW NBT Evo ID4 to ID6 Light
+﻿# BMW NBT Evo ID4 to ID6 Light
+
+![NBT Evo conversion overview](assets/conversion-overview.svg)
+
+
+
+## Step-by-step conversion guide
+
+Follow these guides in order to complete the conversion.
+
+| Step | Guide |
+|---|---|
+| 01 | [Preparation and backups](guides/01-preparation.md) |
+| 02 | [ID4 to ID5 firmware flashing](guides/02-firmware-flashing.md) |
+| 03 | [CAFD, VO coding and display configuration](guides/03-cafd-and-display.md) |
+| 04 | [Enable ID6 Light](guides/04-id6-light.md) |
+| 05 | [Native fullscreen wireless Apple CarPlay](guides/05-carplay-activation.md) |
+
+### Troubleshooting and optional modifications
+
+- [06 - Recovery and troubleshooting](guides/06-recovery.md)
+- [07 - Optional customisations](guides/07-customisations.md)
+
 
 An independent, community-driven project documenting the conversion of BMW NBT Evo ID4 head units to ID5 and ID6 Light, including native wireless Apple CarPlay, fullscreen CarPlay, firmware recovery and iDrive customisations.
 
@@ -448,101 +470,33 @@ ID6 Light was configured through coding after installing compatible ID5 firmware
 
 ## Documentation Roadmap
 
-### Phase 1 — Preparation
+### Completed documentation
 
-- [ ] Hardware identification and compatibility
+- [x] Preparation and vehicle backups
+- [x] ID4 to ID5 firmware programming
+- [x] CAFD installation and VO coding
+- [x] Original APIX1 display configuration
+- [x] ID6 Light configuration
+- [x] Native wireless Apple CarPlay
+- [x] Fullscreen CarPlay fix
+- [x] Firmware recovery and troubleshooting
+- [x] iDriveDeck installation
+- [x] Custom My Vehicle image
 
-- [ ] Obtaining compatible programming data
+### Planned development
 
-- [ ] Obtaining coding unlock and FSC activation
+- [ ] Open-source PSdZData extractor
+- [ ] Automatic firmware dependency resolution
+- [ ] Firmware compatibility validation
+- [ ] Reduced programming dataset generation
+- [ ] Graphical interface for the extractor
+- [ ] Additional hardware compatibility testing
+- [ ] Community-tested conversion procedures
 
-- [ ] Installing and configuring E-Sys
-
-- [ ] Preparing the vehicle for programming
-
-- [ ] Original vehicle backups
-
-### Phase 2 — Firmware Programming
-
-- [ ] Preparing the ID5 programming dataset
-
-- [ ] Target SVT generation
-
-- [ ] Hardware identifier verification
-
-- [ ] TAL generation
-
-- [ ] TAL processing and firmware flashing
-
-- [ ] Post-flash firmware verification
-
-### Phase 3 — Coding and Activation
-
-- [ ] Coding unlock and VO coding
-
-- [ ] CAFD installation
-
-- [ ] APIX1 display compatibility
-
-- [ ] ID6 Light configuration
-
-- [ ] FSC status verification
-
-- [ ] Native wireless Apple CarPlay
-
-- [ ] Fullscreen Apple CarPlay
-
-### Phase 4 — Recovery and Diagnostics
-
-- [ ] Failed activation recovery
-
-- [ ] Unknown firmware identifiers
-
-- [ ] NO SIGNAL display recovery
-
-- [ ] CAFD coding failures
-
-- [ ] Final ISTA diagnostics
-
-### Phase 5 — Optional Customisations
-
-- [ ] iDriveDeck applications
-
-- [ ] Custom vehicle image
-
-- [ ] Additional iDrive customisations
-
-### Phase 6 — PSdZData Extractor
-
-- [ ] Analyse the successfully tested March 2018 dataset
-
-- [ ] Generate reference file and checksum manifests
-
-- [ ] Analyse Full PSdZData archive structure
-
-- [ ] Identify firmware and metadata dependencies
-
-- [ ] Develop Python extraction tool
-
-- [ ] Validate generated datasets in E-Sys
-
-- [ ] Add additional ID5/ID6 firmware profiles
-
-- [ ] Develop graphical user interface
-
-- [ ] Publish extractor documentation
-
-### Phase 7 — Community Research
-
-- [ ] Hardware compatibility matrix
-
-- [ ] Firmware compatibility matrix
-
-- [ ] Newer firmware testing
-
-- [ ] Long-term stability reports
-
-- [ ] Open-source tools and research findings
+The documented conversion was performed on one
+original 2 GB NBT Evo head unit. Some procedural
+steps were reconstructed from the successful session
+and have not been independently reproduced.
 
 ## Known Limitations
 
@@ -717,4 +671,7 @@ The planned PSdZData Extractor is intended to process firmware data supplied by 
 BMW, BMW iDrive, NBT Evo, Apple CarPlay and other referenced names and trademarks belong to their respective owners. They are used solely for identification, compatibility information, technical documentation and research purposes. Their use does not imply affiliation, sponsorship, authorisation or endorsement.
 
 All modifications are performed at your own risk.
+
+
+
 

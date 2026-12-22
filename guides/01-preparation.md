@@ -1,4 +1,4 @@
-﻿# 01 - Preparation
+# 01 - Preparation
 
 [Back to README](../README.md)
 
@@ -40,6 +40,8 @@ PSdZData Extractor.
 - Laptop charger
 - Compatible NBT Evo head unit
 - Wi-Fi antenna for wireless CarPlay
+
+Use a regulated automotive programming supply rated for the vehicle and its sustained programming load, following the equipment manufacturer’s instructions. A trickle charger is not a substitute. Verify exact HWEL, bootloader, display, region, dataset compatibility and a recovery plan before starting.
 
 ## 3. Prepare the programming dataset
 
@@ -300,22 +302,7 @@ and does not guarantee that all features can be restored.
 
 ## 14. Confirm coding and activation requirements
 
-The initial ID5 firmware flash and subsequent coding
-authorisation are separate operations.
-
-Our tested conversion encountered VO coding restrictions
-after the initial firmware flash.
-
-A third-party coding fix and FSC package was subsequently
-used, although recovery was also necessary.
-
-Before flashing, establish how the required coding
-authorisation and feature licences will be obtained.
-
-See the main README for relevant community resources
-and information about third-party activation packages.
-
-Do not apply an activation package at this stage.
+Before flashing, verify legitimate coding authorisation and feature entitlements through an appropriately authorised provider. Our original coding failure was not conclusively diagnosed. A third-party package was used historically and recovery was required; its licensing status was not independently established. Do not use this case study to bypass licensing or access controls. If legitimate authorisation or a recovery plan is unavailable, stop.
 
 ## 15. Final preparation checklist
 
@@ -371,7 +358,7 @@ restarting the head unit.
 
 | Software | Tested version | Source |
 |---|---|---|
-| OpenLauncher | 3.0.1 | [OpenCAFDMap releases](https://github.com/shamair28/OpenCAFDMap/releases) |
+| OpenLauncher | Version/source not independently verified | Obtain from a verified legitimate source |
 | Bavarian SSH Client | Windows | [Official website](https://ssh.bavarian-aa.uk/) |
 | WSL Ubuntu | 22.04 | [Microsoft installation guide](https://learn.microsoft.com/en-us/windows/wsl/install) |
 | 7-Zip | Windows x64 | [Official website](https://www.7-zip.org/) |
@@ -387,12 +374,10 @@ through appropriate authorised sources:
 - March 2018 programming PSdZData
 - PSdZData Lite 4.57.30
 - ISTA
-- Compatible Feature Installer and activation package
+- Legitimate coding authorisation and feature entitlements
 
 Community discussions and technical references:
 
-- https://www.bimmerscene.com/
-- https://cartechnology.co.uk/
 - https://www.bimmerpost.com/
 
 This repository does not redistribute proprietary

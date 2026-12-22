@@ -1,4 +1,4 @@
-﻿# Private vehicle data
+# Private vehicle data
 *.fsc
 *.ncd
 *.est
@@ -16,3 +16,20 @@ psdzdata/
 .env
 *password*
 *private*
+
+# Local vehicle records and proprietary datasets
+*.xml
+*.ini
+*.pem
+*.key
+*.pfx
+*.dll
+*.tar
+*.gz
+*.bak
+*.backup
+*.csv
+Vehicle_Backups/
+backups/
+logs/
+.env.*

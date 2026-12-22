@@ -1,4 +1,4 @@
-﻿# 03 - CAFD Installation and VO Coding
+# 03 - CAFD Installation and VO Coding
 
 [Back to README](../README.md) |
 [Previous: Firmware Flashing](02-firmware-flashing.md)
@@ -12,10 +12,7 @@ authorisation.
 This guide documents the reconstructed VO coding
 and authorisation procedure.
 
-The uninterrupted activation sequence is based on
-the tutorial followed during our conversion.
-Our actual conversion also required firmware recovery
-after an activation attempt.
+Our actual conversion required firmware recovery after a third-party activation attempt. The cause and licensing status were not independently established. This guide does not reproduce that activation procedure.
 
 Recovery is documented separately.
 
@@ -73,61 +70,24 @@ CAFD_00001EF6_006_031_014
 3. Wait for the coding operation to finish.
 
 In our conversion, the initial VO coding attempt
-failed because of a coding restriction.
+failed with a coding error; the underlying cause was not conclusively established.
 
 If coding succeeds and the CAFD can be read,
-an additional coding unlock may not be necessary.
+continue only if the required authorisation is legitimate.
 
 If coding fails, inspect the error before continuing.
 
-## 5. Disconnect E-Sys
+## 5. Diagnose coding failure
 
-If the coding restriction requires authorisation:
+If VO coding fails, save the error and logs privately. Check the actual firmware inventory, CAFD mapping, active FA, tool/data compatibility and legitimate coding authorisation. Do not assume every coding error requires an unlock. Stop if the cause is unresolved.
 
-1. Click Disconnect in the E-Sys upper toolbar.
-2. Minimise E-Sys.
+## 6. Obtain legitimate authorisation
 
-Do not close the application.
+Consult an appropriately authorised service provider if authorisation is required. No activation package, licence bypass or access-control circumvention procedure is provided here.
 
-Keep the ENET cable connected and maintain stable
-vehicle power.
+## 7. Recheck the head unit
 
-## 6. Open Feature Installer
-
-1. Launch Feature Installer.
-2. Click Identify.
-3. Wait for the head unit to be identified.
-4. Enter your authorised activation code.
-5. Confirm that the package is compatible with
-   the installed firmware and intended operation.
-6. Click Start.
-7. Wait for the installation to finish.
-
-The intended purpose at this stage is to resolve
-the coding authorisation restriction.
-
-Coding authorisation and CarPlay feature activation
-are separate requirements, although third-party
-packages may combine them.
-
-This repository does not distribute activation codes
-or proprietary activation packages.
-
-## 7. Return to E-Sys
-
-After Feature Installer finishes:
-
-1. Return to the minimised E-Sys window.
-2. Reconnect to the vehicle.
-3. Click Read ECU.
-4. Confirm that HU_NBT2 still reports the expected
-   ID5 firmware identifiers.
-5. Confirm that the correct CAFD is assigned.
-
-If the firmware identifiers have become unknown
-or inconsistent, stop and consult the recovery guide.
-
-Do not attempt repeated coding or activation.
+After any authorised service, reconnect, read ECU and verify the full expected firmware inventory and CAFD. Stop if identifiers are unknown or inconsistent; consult Guide 06 for the documented recovery case. Do not repeat coding or activation blindly.
 
 ## 8. Complete VO coding
 
@@ -185,8 +145,7 @@ Restart E-Sys.
 Do not use the older March 2018 programming dataset
 with E-Sys 3.40.2 for this coding procedure.
 
-Launch E-Sys through OpenLauncher to access
-readable FDL parameter names.
+Use a legitimately obtained compatible FDL editor for readable parameter names. OpenLauncher was used during the project, but its use at the exact successful display-coding step was not independently established.
 
 ## 11. Read the new coding data
 
@@ -274,4 +233,3 @@ ID6 Light.
 ## Next step
 
 [04 - Enable ID6 Light](04-id6-light.md)
-

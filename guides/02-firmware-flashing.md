@@ -1,4 +1,4 @@
-﻿# 02 - Firmware Flashing
+# 02 - Firmware Flashing
 
 ![Firmware programming workflow](../assets/firmware-workflow.svg)
 
@@ -32,6 +32,8 @@ This tutorial uses the European firmware reference.
 
 We will generate our own target SVT and TAL rather
 than directly using the supplied newTAL.xml.
+
+The reference XML and programming dataset are not supplied by this repository. Without a legitimately obtained compatible reference and independently verified target, this case study cannot be followed as a complete procedure. Do not substitute arbitrary XML or force hardware compatibility.
 
 ## 2. Open TAL Calculating
 
@@ -89,6 +91,8 @@ The target should retain the original hardware.
 Do not proceed if unexpected hardware replacements
 or incompatible firmware versions are present.
 
+Observed SWFL IDs (all version `006_016_002`): `00002718`, `00002719`, `0000271A`, `0000271C`, `0000271E`, `0000271F`, `00002720`, `00002722`, `00002723`, `00002727`. Observed IBAD IDs (all version `006_007_012`): `0000270B`, `0000270C`, `0000270D`, `00002710`. Compare complete identifiers, not just versions. Matching these identifiers is not proof of compatibility.
+
 ## 5. Generate the TAL
 
 1. Click Calculate TAL.
@@ -144,6 +148,8 @@ Disable Update VCM after TAL execution.
 We are programming the head unit only, not updating
 the entire vehicle.
 
+The operation selection above records one case only. Have the vehicle-specific TAL and dependencies independently reviewed; do not suppress required operations or proceed with unresolved warnings.
+
 ## 8. Check software availability
 
 Click Check software availability.
@@ -173,7 +179,7 @@ interrupt power or close E-Sys during programming.
 Our initial firmware flash took 46 minutes and
 15 seconds.
 
-Allow approximately one hour for this operation.
+Allow ample time and uninterrupted power; the observed duration is not a deadline or timeout.
 
 ## 10. Programming result
 
@@ -236,4 +242,3 @@ Do not repeat the firmware flash unnecessarily.
 ## Next step
 
 [03 - CAFD Installation and VO Coding](03-cafd-and-display.md)
-

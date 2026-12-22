@@ -1,4 +1,4 @@
-﻿# 05 - Native Fullscreen Wireless Apple CarPlay
+# 05 - Native Fullscreen Wireless Apple CarPlay
 
 ![Fullscreen CarPlay white rectangle fix](../assets/fullscreen-fix.svg)
 
@@ -29,9 +29,7 @@ on an original 2 GB NBT Evo head unit with an
 
 ## 2. Confirm CarPlay authorisation
 
-If CarPlay authorisation was already included in
-your activation package from Guide 03, do not
-apply another package unnecessarily.
+Confirm legitimate CarPlay entitlement before coding. An accepted FSC status alone does not establish a lawful licence. Do not use this guide to bypass feature licensing.
 
 To check the existing feature status:
 
@@ -143,9 +141,9 @@ Confirm that:
 - CarPlay connects successfully.
 - Audio works correctly.
 - The iDrive controller works.
-- CarPlay occupies the entire display.
+- CarPlay occupies the selected layout (fullscreen or split-screen).
 
-If everything works, skip the troubleshooting
+If split-screen was selected and works, or fullscreen works, skip the troubleshooting
 section below and proceed to Final verification.
 
 ### White rectangle on the right side?
@@ -164,6 +162,8 @@ We experienced this exact issue on NBTevo_N18032I.
 
 Do not reflash the head unit or purchase another
 activation package solely because of this symptom.
+
+Only proceed with legitimate feature entitlement and independently authorised SSH access. The following configuration edit is not an activation method. If access requires bypassing a protection measure, stop.
 
 ## 9. Fix white rectangle on fullscreen CarPlay
 
@@ -239,14 +239,14 @@ Open Ubuntu through WSL.
 Create a working directory:
 
 ```bash
-mkdir -p ~/nbt-carplay
-cd ~/nbt-carplay
+workdir=$(mktemp -d "$HOME/nbt-carplay.XXXXXXXX")
+cd "$workdir"
 ```
 
 Set the discovered head unit IP:
 
 ```bash
-HU_IP=169.254.199.99
+HU_IP=169.254.199.99 # Example only; replace with verified head unit IP
 ```
 
 Create a reusable SSH function:
@@ -345,12 +345,12 @@ Only the three intended lines should change.
 Create a backup directly on the head unit:
 
 ```bash
-hu_ssh 'on -f hu-omap cp /var/opt/conn/carplay/carplay.ini /var/opt/conn/carplay/carplay.ini.fullscreen-backup'
+hu_ssh 'on -f hu-omap ksh -c "test ! -e /var/opt/conn/carplay/carplay.ini.fullscreen-backup && cp /var/opt/conn/carplay/carplay.ini /var/opt/conn/carplay/carplay.ini.fullscreen-backup"'
 ```
 
 Keep the local carplay-original.ini file as well.
 
-Do not continue if the backup command fails.
+Do not continue if the backup command fails or a backup already exists. Preserve the existing backup and investigate before retrying. Download the remote backup and compare it with the local original using `cmp`; stop on any mismatch.
 
 ### 9.7 Upload the fullscreen configuration
 
@@ -372,7 +372,7 @@ Compare the files:
 sha256sum carplay-wide.ini carplay-uploaded.ini
 ```
 
-Both SHA256 hashes must match.
+Both SHA256 hashes must match. Also run `cmp carplay-wide.ini carplay-uploaded.ini` and stop if it returns a nonzero status.
 
 ### 9.8 Activate the fullscreen configuration
 
@@ -385,8 +385,12 @@ hu_ssh 'on -f hu-omap cp /var/opt/conn/carplay/carplay-wide.ini /var/opt/conn/ca
 Verify the active configuration:
 
 ```bash
-hu_ssh 'on -f hu-omap cat /var/opt/conn/carplay/carplay.ini' | grep -E '^(Width|Height|PhysicalWidth|VideoURL)='
+hu_ssh 'on -f hu-omap cat /var/opt/conn/carplay/carplay.ini' > carplay-active-readback.ini &&
+cmp carplay-wide.ini carplay-active-readback.ini &&
+grep -E '^(Width|Height|PhysicalWidth|VideoURL)=' carplay-active-readback.ini
 ```
+
+Stop if any command fails or the files differ; restore the verified original before restarting.
 
 The expected result is:
 
@@ -467,7 +471,7 @@ Confirm that:
 - ID6 Light loads correctly.
 - The original display works correctly.
 - Wireless CarPlay connects.
-- CarPlay fills the entire display.
+- CarPlay fills the entire display if fullscreen was selected; otherwise verify split-screen.
 - Audio and iDrive controls work.
 - CarPlay reconnects after restarting iDrive.
 
@@ -510,6 +514,3 @@ and the active configuration file.
 
 - [Recovery and troubleshooting](06-recovery.md)
 - [Optional customisations](07-customisations.md)
-
-
-

@@ -1,4 +1,4 @@
-﻿# 06 - Recovery and Troubleshooting
+# 06 - Recovery and Troubleshooting
 
 ![Firmware recovery workflow](../assets/recovery-workflow.svg)
 
@@ -45,6 +45,8 @@ The exact cause of this failure was not established.
 
 Fortunately, the head unit remained accessible
 through ENET and E-Sys.
+
+This is a historical recovery case, not a generic unbricking recipe. Proceed only with matching hardware/bootloader, diagnostic access, a verified pre-failure target from the same unit, compatible files and an independently reviewed TAL. The operation selection was specific to this failure; do not omit required operations on other units.
 
 ## 2. Required recovery files
 
@@ -242,6 +244,8 @@ Do not assume that every remaining fault is harmless.
 Investigate active faults and verify normal vehicle
 operation before returning the vehicle to service.
 
+Before returning the vehicle to service, verify audio, warning chimes, parking sensors, reversing cameras, Bluetooth, iDrive controls, navigation and connected features where equipped, and all other affected functions. Investigate active faults and obtain qualified assessment if any safety-related function or warning is abnormal. Clearing fault memory is not proof of repair.
+
 ## Recovery limitations
 
 This recovery was successful because our head unit
@@ -256,4 +260,3 @@ bricked NBT Evo head unit.
 - [CAFD and display configuration](03-cafd-and-display.md)
 - [Fullscreen wireless CarPlay](05-carplay-activation.md)
 - [Optional customisations](07-customisations.md)
-

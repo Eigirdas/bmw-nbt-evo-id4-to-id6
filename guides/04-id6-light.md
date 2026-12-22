@@ -1,4 +1,4 @@
-﻿# 04 - Enable ID6 Light
+# 04 - Enable ID6 Light
 
 [Back to README](../README.md) |
 [Previous: CAFD and Display](03-cafd-and-display.md)
@@ -25,9 +25,10 @@ No additional firmware flash is required.
 
 1. Right-click CAFD_00001EF6_006_031_014.
 2. Select Read Coding Data.
-3. Expand the CAFD entry.
-4. Right-click the generated FDL entry.
-5. Select Edit FDL.
+3. Copy the freshly generated NCD to a separate private backup directory before editing; do not overwrite it.
+4. Expand the CAFD entry.
+5. Right-click the generated FDL entry.
+6. Select Edit FDL.
 
 ## 3. Enable ID6 Light
 
@@ -79,6 +80,10 @@ No additional firmware programming is necessary.
 
 Read the coding data again and preserve a fresh
 backup of the working configuration.
+
+## Rollback
+
+If the interface fails, stop and verify that the ECU is still accessible and the CAFD revision is unchanged. Restore the unmodified pre-change NCD using the same New > FDL / Code NCD workflow, then restart while parked and verify operation. If diagnostics are unavailable or the restore fails, seek qualified assistance rather than repeating flashes.
 
 ## Next step
 

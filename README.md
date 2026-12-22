@@ -1,4 +1,4 @@
-﻿# BMW NBT Evo ID4 to ID6 Light
+# BMW NBT Evo ID4 to ID6 Light
 
 ![NBT Evo conversion overview](assets/conversion-overview.svg)
 
@@ -6,7 +6,7 @@
 
 ## Step-by-step conversion guide
 
-Follow these guides in order to complete the conversion.
+**Experimental case study, not a validated service procedure.** Only one hardware configuration was tested. Do not attempt programming without verified compatibility, legitimate software and feature entitlements, suitable programming power and a recovery plan. Some steps are reconstructed. The diagrams are illustrations, not diagnostic screenshots.
 
 | Step | Guide |
 |---|---|
@@ -24,7 +24,7 @@ Follow these guides in order to complete the conversion.
 
 An independent, community-driven project documenting the conversion of BMW NBT Evo ID4 head units to ID5 and ID6 Light, including native wireless Apple CarPlay, fullscreen CarPlay, firmware recovery and iDrive customisations.
 
-The goal is to provide a reproducible conversion procedure, simplify firmware preparation, document hardware compatibility, explain common failures and collect tested solutions from the BMW community.
+The goal is to document a case study and work toward a reproducible conversion procedure, simplify firmware preparation, document hardware compatibility, explain common failures and collect tested solutions from the BMW community.
 
 This project was created after successfully converting an original 2 GB NBT Evo ID4 head unit installed in a 2016 BMW F31.
 
@@ -52,7 +52,7 @@ This project was created after successfully converting an original 2 GB NBT Evo 
 
 ### Planned development
 
-- Complete step-by-step conversion guide
+- Independent validation of the published conversion guides
 
 - Hardware and firmware compatibility database
 
@@ -76,9 +76,9 @@ The documentation is being developed from actual programming sessions, saved dia
 
 - [Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor)
 
-- [Coding Unlock and FSC Requirements](#coding-unlock-and-fsc-requirements)
+- [Coding Authorisation and FSC Requirements](#coding-authorisation-and-fsc-requirements)
 
-- [Third-Party Activation Resources](#third-party-activation-resources)
+- [Third-Party Technical Resources](#third-party-technical-resources)
 
 - [Conversion Overview](#conversion-overview)
 
@@ -92,44 +92,27 @@ The documentation is being developed from actual programming sessions, saved dia
 
 - [Related Projects](#related-projects)
 
-- [Disclaimer](#disclaimer)
+- [Disclaimer](#disclaimer-and-permitted-use)
 
 ## Tested Hardware
 
 | Parameter | Value |
-
 |---|---|
-
 | Vehicle | BMW F31 325d |
-
 | Production date | March 2016 |
-
 | Region | ECE |
-
 | Original head unit | NBT Evo ID4 |
-
 | RAM | 2 GB |
-
 | HWEL | 000022E3_001_002_003 |
-
 | Original BTLD | 00001FFD_001_056_001 |
-
 | Original CAFD | 00001EF6_006_025_106 |
-
 | Shipment I-Step | F020-16-03-504 |
-
 | Target I-Step | F020-18-03-520 |
-
 | Target firmware | NBTevo_N18032I |
-
 | Target BTLD | 00001FFD_006_016_002 |
-
 | Target CAFD | 00001EF6_006_031_014 |
-
 | Display | 8.8-inch APIX1 |
-
 | Resolution | 1280 × 480 |
-
 | Final interface | ID6 Light |
 
 Other hardware revisions and firmware versions may be compatible but have not yet been verified by this project.
@@ -137,25 +120,15 @@ Other hardware revisions and firmware versions may be compatible but have not ye
 ## Required Software
 
 | Software | Purpose |
-
 |---|---|
-
 | E-Sys 3.27.1 | Firmware programming |
-
 | E-Sys 3.40.2 | Post-flash coding |
-
 | OpenLauncher | Readable FDL parameter mapping |
-
 | March 2018 PSdZData | ID5 firmware programming |
-
 | PSdZData Lite 4.57.30 | Modern coding data |
-
 | ISTA | Diagnostics and fault verification |
-
 | BavarianSSH | Head unit SSH access |
-
 | OpenSSH / WSL | Optional head unit modifications |
-
 | 7-Zip | Firmware archive extraction |
 
 Two separate E-Sys installations were used during the successful conversion.
@@ -191,26 +164,19 @@ The successful conversion documented by this project used a reduced NBT Evo-spec
 ### Tested archive
 
 | Property | Value |
-
 |---|---|
-
 | Filename | NBT_EVO_ID4_TO_ID5_PSDZ.7z |
-
 | Compressed size | Approximately 6.20 GB |
-
 | Target I-Step | F020-18-03-520 |
-
 | Target firmware | NBTevo_N18032I |
-
 | Tested E-Sys version | 3.27.1 |
-
 | Status | Successfully tested on the hardware listed above |
 
 ### Firmware availability
 
 The original working programming package has been preserved for reference, research and future testing.
 
-Public redistribution availability is pending confirmation of the applicable permissions.
+Proprietary firmware and programming datasets are not distributed by this project. Users must obtain their own legitimately sourced and appropriately licensed programming data.
 
 Rather than relying exclusively on temporary firmware download links, this project plans to develop an open-source extraction tool capable of generating reduced NBT Evo programming datasets from existing Full PSdZData archives.
 
@@ -230,7 +196,7 @@ Windows PowerShell:
 
 ```powershell
 
-Get-FileHash -LiteralPath ".\\NBT_EVO_ID4_TO_ID5_PSDZ.7z" -Algorithm SHA256
+Get-FileHash -LiteralPath ".\NBT_EVO_ID4_TO_ID5_PSDZ.7z" -Algorithm SHA256
 
 ```
 
@@ -246,17 +212,17 @@ Example directory structure:
 
 ```text
 
-C:\\BMW\\
+C:\BMW\
 
-&#x20;   PSdZ_2018\\
+    PSdZ_2018\
 
-&#x20;       psdzdata\\
+        psdzdata\
 
-&#x20;   PSdZ_Modern\\
+    PSdZ_Modern\
 
-&#x20;       psdzdata\\
+        psdzdata\
 
-&#x20;   Vehicle_Backups\\
+    Vehicle_Backups\
 
 ```
 
@@ -278,33 +244,33 @@ We plan to develop an open-source Python tool that allows users to generate redu
 
 Full PSdZData archive
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 NBT Evo PSdZData Extractor
 
-&#x20;       |
+        |
 
-&#x20;       +-- Identify available firmware versions
+        +-- Identify available firmware versions
 
-&#x20;       +-- Select target firmware
+        +-- Select target firmware
 
-&#x20;       +-- Identify required programming files
+        +-- Identify required programming files
 
-&#x20;       +-- Resolve metadata and dependencies
+        +-- Resolve metadata and dependencies
 
-&#x20;       +-- Generate verification manifest
+        +-- Generate verification manifest
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Reduced NBT Evo programming dataset
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 E-Sys compatibility and availability checks
 
@@ -352,7 +318,7 @@ The availability of all required historical firmware files and dependencies with
 
 ### Development priorities
 
-Development will begin after the complete ID4-to-ID6 conversion guide has been published.
+Extractor development is planned; no validated extractor is currently available.
 
 The initial objective is to reproduce a known working programming dataset before expanding support to additional firmware versions.
 
@@ -362,107 +328,53 @@ Users will supply their own legitimately obtained PSdZData.
 
 Community contributions and additional tested firmware profiles will be welcome.
 
-## Coding Unlock and FSC Requirements
+## Coding Authorisation and FSC Requirements
 
-Firmware programming, coding authorisation and FSC feature activation are separate operations.
+Firmware programming, coding authorisation and licensed feature entitlement are separate. Verify all necessary permissions and entitlements before programming. An accepted FSC status is a technical observation, not proof of a lawful licence.
 
-Successfully flashing ID5 firmware does not automatically guarantee that the head unit can be VO coded or that licensed features will be available.
+During our conversion, VO coding failed after the initial flash. A third-party package was subsequently used; firmware inconsistencies were observed and recovery was necessary. The exact cause and the package's licensing status were not independently established. This historical observation is not a recommendation to use that package.
 
-During our tested conversion:
+If coding or feature authorisation is unavailable, stop and consult an appropriately authorised service provider. This project does not provide licence bypass instructions or activation packages.
 
-1\. The original ID4 firmware was replaced with compatible ID5 firmware.
+## Third-Party Technical Resources
 
-2\. Subsequent VO coding attempts failed.
-
-3\. A third-party activation package containing a coding fix and FSC package was obtained.
-
-4\. Following the activation procedure, additional firmware problems were observed and recovery was necessary.
-
-5\. The head unit was recovered and successfully coded.
-
-6\. ID6 Light and native wireless Apple CarPlay were subsequently configured.
-
-The exact role of each activation component has not yet been independently established.
-
-A dedicated guide will document:
-
-- Coding unlock requirements
-
-- VO coding restrictions
-
-- CAFD installation
-
-- FSC status verification
-
-- Successful coding procedures
-
-- Observed activation problems
-
-- Firmware recovery
-
-The long-term objective is to better understand these mechanisms and reduce reliance on undocumented commercial procedures.
-
-## Third-Party Activation Resources
-
-Independent BMW coding communities discuss coding fixes, FSC activation and NBT Evo conversions.
-
-Relevant communities include:
-
-- [BimmerScene](https://www.bimmerscene.com/)
-
-- [CarTechnology](https://cartechnology.co.uk/)
-
-- [Bimmerpost](https://www.bimmerpost.com/)
-
-### Relevant discussions
-
-- [NBT Evo ID4 to ID5 conversion discussion — CarTechnology](https://cartechnology.co.uk/showthread.php?tid=44808)
-
-- [NBT Evo flashing and recovery discussion — Bimmerpost](https://f22.bimmerpost.com/forums/showthread/2175475/nbt-evo-flashing-stuck-with-blue-screen)
-
-This project is not affiliated with, sponsored by, or commercially associated with these forums or their activation providers.
-
-References are provided for informational and research purposes only.
-
-We do not guarantee the reliability, compatibility or safety of third-party activation packages.
-
-Users are responsible for obtaining appropriate authorisation and feature licences.
+Independent technical communities discuss firmware compatibility, diagnostics and NBT Evo conversions. One relevant historical recovery discussion is [NBT Evo flashing and recovery — Bimmerpost](https://f22.bimmerpost.com/forums/showthread/2175475/nbt-evo-flashing-stuck-with-blue-screen). External content is not endorsed or independently validated; do not follow instructions that circumvent licensing or access controls.
 
 ## Conversion Overview
 
 The following workflow summarises the successful conversion.
 
-1\. Identify the original head unit hardware and software.
+1. Identify the original head unit hardware and software.
 
-2\. Obtain compatible programming data.
+2. Obtain compatible programming data.
 
-3\. Establish coding unlock and FSC activation requirements.
+3. Verify legitimate coding authorisation and feature entitlements.
 
-4\. Back up the original FA, SVT, CAFD and available FSC data.
+4. Back up the original FA, SVT, CAFD and available FSC data.
 
-5\. Generate a vehicle-specific target SVT.
+5. Generate a vehicle-specific target SVT.
 
-6\. Verify hardware identifiers and compatibility.
+6. Verify hardware identifiers and compatibility.
 
-7\. Generate and review the TAL.
+7. Generate and review the TAL.
 
-8\. Verify programming file availability.
+8. Verify programming file availability.
 
-9\. Flash the head unit firmware.
+9. Flash the head unit firmware.
 
-10\. Verify the installed firmware identifiers.
+10. Verify the installed firmware identifiers.
 
-11\. Resolve coding authorisation and CAFD issues.
+11. Resolve coding authorisation and CAFD issues.
 
-12\. Restore display compatibility.
+12. Restore display compatibility.
 
-13\. Configure ID6 Light.
+13. Configure ID6 Light.
 
-14\. Activate and configure Apple CarPlay.
+14. Configure Apple CarPlay only if legitimately entitled.
 
-15\. Configure fullscreen CarPlay if required.
+15. Configure fullscreen CarPlay if required.
 
-16\. Perform final vehicle diagnostics.
+16. Perform final vehicle diagnostics.
 
 The initial firmware flash on the tested vehicle took approximately **46 minutes**.
 
@@ -524,9 +436,9 @@ We welcome independent research into NBT Evo hardware, firmware, diagnostics and
 
 Areas of interest include:
 
-- Coding authorisation and VO coding restrictions
+- Documented coding requirements and diagnostic errors
 
-- FSC validation and certificate handling
+- Read-only feature status diagnostics
 
 - Firmware compatibility across hardware revisions
 
@@ -548,9 +460,11 @@ Anonymised diagnostic data, firmware identifiers, checksums and technical observ
 
 Researchers interested in collaborating can open a GitHub issue or submit a pull request.
 
-Private vehicle identifiers, activation credentials and sensitive vehicle backups will not be published without appropriate authorisation.
+Do not submit or publish private vehicle identifiers, activation credentials or sensitive vehicle backups.
 
 ## Community Contributions
+
+See [contribution policy](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 Contributions are welcome.
 
@@ -583,33 +497,19 @@ We are particularly interested in:
 When reporting a successful or unsuccessful conversion, please include:
 
 | Information | Description |
-
 |---|---|
-
 | Vehicle | Model and production date |
-
 | Original head unit | ID4 hardware revision |
-
 | RAM | Head unit memory capacity |
-
 | HWEL | Original hardware identifier |
-
 | BTLD | Original and target versions |
-
 | SWFL | Original and target versions |
-
 | Firmware | Original and target firmware |
-
 | Display | Size, resolution and APIX generation |
-
 | Software | E-Sys and PSdZData versions |
-
 | Flash duration | Approximate programming time |
-
 | Result | Successful, partial or failed |
-
 | Remaining faults | Relevant diagnostic trouble codes |
-
 | Stability | Reboots, crashes or other issues |
 
 Please remove VINs, private activation codes and personal information from screenshots and diagnostic logs.
@@ -635,19 +535,11 @@ The objective is to build a reliable knowledge base that benefits the entire NBT
 The following independent community projects may be useful for NBT Evo research and customisation:
 
 | Project | Area |
-
 |---|---|
-
 | [NBT Evo CarPlay Advanced](https://github.com/st1ng/nbtevo-carplay-advanced) | CarPlay customisation |
-
 | [NBT Evo Reversing](https://github.com/vandelayautollc/nbt-evo-reversing) | Firmware research |
-
 | [NBT Evo Toolkit](https://github.com/vandelayautollc/nbt-evo-toolkit) | NBT Evo utilities |
-
-| [nbtcode / evocode](https://github.com/FreZZZeR/evocode) | Coding research |
-
 | [ID6 Apps](https://github.com/inotbarnacle/ID6_apps_prerelease) | iDrive applications |
-
 | [Max Screen NBT](https://github.com/kdrcoding/max-screen-nbt) | Display customisation |
 
 Their inclusion does not imply that every tool has been tested or is required for the conversion.
@@ -671,7 +563,3 @@ The planned PSdZData Extractor is intended to process firmware data supplied by 
 BMW, BMW iDrive, NBT Evo, Apple CarPlay and other referenced names and trademarks belong to their respective owners. They are used solely for identification, compatibility information, technical documentation and research purposes. Their use does not imply affiliation, sponsorship, authorisation or endorsement.
 
 All modifications are performed at your own risk.
-
-
-
-

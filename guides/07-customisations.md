@@ -1,4 +1,4 @@
-﻿# 07 - Optional Customisations
+# 07 - Optional Customisations
 
 [Back to README](../README.md) |
 [Previous: Fullscreen CarPlay](05-carplay-activation.md)
@@ -125,6 +125,8 @@ Follow the project's official restoration instructions:
 
 https://github.com/inotbarnacle/ID6_apps_prerelease/blob/main/AgentReadMe.md#uninstall
 
+The installer reported eight menus installed and verified; individual runtime functionality was not independently validated. Do not rely on third-party dashboard readings for safety-critical decisions. Verify third-party licence terms and use only authorised access.
+
 ## 2. Custom My Vehicle image
 
 The default vehicle illustration in ID6 Light
@@ -154,8 +156,8 @@ Enable SSH using the procedure described in Guide 05.
 Open WSL Ubuntu and create a working directory:
 
 ```bash
-mkdir -p ~/nbt-custom-image
-cd ~/nbt-custom-image
+workdir=$(mktemp -d "$HOME/nbt-custom-image.XXXXXXXX")
+cd "$workdir"
 ```
 
 Set your discovered head unit IP address:
@@ -202,7 +204,7 @@ ASSET=/fs/sda0/opt/hmi/ID5/data/ro/bmw/id6l/assetDB/Domains/Main/Heroes/hero_myv
 Download the original image:
 
 ```bash
-hu_ssh "on -f hu-omap cat $ASSET" > id6hero_f31_original.png
+(set -C; hu_ssh "on -f hu-omap cat $ASSET" > id6hero_f31_original.png)
 ```
 
 Inspect the downloaded file:
@@ -225,7 +227,7 @@ Our original image had the following properties:
 Open the downloaded image and confirm that it
 is the correct original vehicle illustration.
 
-Keep this backup permanently.
+Keep this backup permanently in a separate private location. Stop if download failed, the file is empty or the image is invalid. Record its SHA256 hash.
 
 ### 2.5 Prepare your custom image
 
@@ -257,6 +259,8 @@ Verify the image before uploading:
 file id6hero_f31_custom.png
 ```
 
+Use only images you have rights to use. Fully decode the PNG in an image editor and confirm 378 x 243, RGBA, 8-bit and non-interlaced; `file` alone does not validate all image data. If access or remounting is not authorised, stop.
+
 ### 2.6 Remount the HMI partition
 
 The factory image is stored on a read-only
@@ -272,6 +276,8 @@ hu_ssh 'mount -uw qnx6 /net/hu-omap/fs/sda0'
 Do not continue if this command fails.
 
 Do not modify unrelated system files.
+
+If any step fails after remounting, stop normal execution. If the file was changed, attempt restoration from the verified original, then attempt the read-only remount in section 2.8 even if restoration fails. If the connection or remount fails, seek qualified assistance; do not assume read-only protection has been restored or restart into an unverified state.
 
 ### 2.7 Upload the replacement image
 
@@ -340,7 +346,7 @@ hu_ssh "on -f hu-omap cat $ASSET" > restored_readback.png
 sha256sum id6hero_f31_original.png restored_readback.png
 ```
 
-Confirm that both hashes match.
+Confirm that both hashes match. Even if verification fails, attempt the read-only remount below and seek assistance; do not restart with an unverified asset.
 
 Restore read-only protection:
 

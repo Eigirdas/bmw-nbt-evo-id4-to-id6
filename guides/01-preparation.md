@@ -41,7 +41,7 @@ PSdZData Extractor.
 - Compatible NBT Evo head unit
 - Wi-Fi antenna for wireless CarPlay
 
-Use a regulated automotive programming supply rated for the vehicle and its sustained programming load, following the equipment manufacturer’s instructions. A trickle charger is not a substitute. Verify exact HWEL, bootloader, display, region, dataset compatibility and a recovery plan before starting.
+Use a regulated automotive programming supply rated for the vehicle and its sustained programming load, following the equipment manufacturer’s instructions. A trickle charger is not a substitute. For full-vehicle programming, a regulated 70–100 A class supply is a common starting point, not a universal minimum; follow the vehicle and supply manufacturer’s requirements. The exact model and current rating used in this case were not recorded. Verify exact HWEL, bootloader, display, region, dataset compatibility and a recovery plan before starting.
 
 ## 3. Prepare the programming dataset
 
@@ -302,7 +302,7 @@ and does not guarantee that all features can be restored.
 
 ## 14. Confirm coding and activation requirements
 
-Before flashing, verify legitimate coding authorisation and feature entitlements through an appropriately authorised provider. Our original coding failure was not conclusively diagnosed. A third-party package was used historically and recovery was required; its licensing status was not independently established. Do not use this case study to bypass licensing or access controls. If legitimate authorisation or a recovery plan is unavailable, stop.
+Confirm coding authorisation and feature entitlements before flashing. Obtaining them is outside the scope of this guide. If either is unavailable, stop.
 
 ## 15. Final preparation checklist
 
@@ -358,7 +358,7 @@ restarting the head unit.
 
 | Software | Tested version | Source |
 |---|---|---|
-| OpenLauncher | Version/source not independently verified | Obtain from a verified legitimate source |
+| OpenLauncher | 3.0.1 (reference release; exact tested version unconfirmed) | [OpenLauncher](https://github.com/shamair28/OpenCAFDMap/releases/tag/v3.0.1) |
 | Bavarian SSH Client | Windows | [Official website](https://ssh.bavarian-aa.uk/) |
 | WSL Ubuntu | 22.04 | [Microsoft installation guide](https://learn.microsoft.com/en-us/windows/wsl/install) |
 | 7-Zip | Windows x64 | [Official website](https://www.7-zip.org/) |

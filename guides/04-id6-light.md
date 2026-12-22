@@ -13,7 +13,7 @@ No additional firmware flash is required.
 
 ## 1. Open E-Sys
 
-1. Launch E-Sys 3.40.2 through OpenLauncher.
+1. Launch E-Sys 3.40.2 through [OpenLauncher](https://github.com/shamair28/OpenCAFDMap/releases/tag/v3.0.1).
 2. Connect to the vehicle using the F020 target.
 3. Open Expert Mode > Coding.
 4. Read FA.

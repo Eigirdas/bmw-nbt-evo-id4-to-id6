@@ -192,7 +192,7 @@ FinishedWithWarnings [C207]
 This message does not automatically mean that
 programming has succeeded or failed.
 
-Review the programming log for errors.
+Review the TAL execution log for failed or incomplete operations and programming dependency errors. Confirm that flash finalisation completed, then read the ECU inventory again as described below. Stop if identifiers are unknown, missing or inconsistent with the reviewed target; C207 alone is not a pass.
 
 ## 11. Verify the installed firmware
 

@@ -8,6 +8,8 @@
 
 **Experimental case study, not a validated service procedure.** Only one hardware configuration was tested. Do not attempt programming without verified compatibility, legitimate software and feature entitlements, suitable programming power and a recovery plan. Some steps are reconstructed. The diagrams are illustrations, not diagnostic screenshots.
 
+**Scope:** This guide does not cover obtaining coding authorisation or CarPlay feature licences. Confirm both requirements before flashing; otherwise the conversion may remain incomplete.
+
 | Step | Guide |
 |---|---|
 | 01 | [Preparation and backups](guides/01-preparation.md) |
@@ -72,7 +74,7 @@ The documentation is being developed from actual programming sessions, saved dia
 
 - [Required Hardware](#required-hardware)
 
-- [Firmware Package](#firmware-package)
+- [Firmware requirements](#firmware-requirements)
 
 - [Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor)
 
@@ -123,7 +125,7 @@ Other hardware revisions and firmware versions may be compatible but have not ye
 |---|---|
 | E-Sys 3.27.1 | Firmware programming |
 | E-Sys 3.40.2 | Post-flash coding |
-| OpenLauncher | Readable FDL parameter mapping |
+| [OpenLauncher](https://github.com/shamair28/OpenCAFDMap/releases/tag/v3.0.1) | Readable FDL parameter mapping |
 | March 2018 PSdZData | ID5 firmware programming |
 | PSdZData Lite 4.57.30 | Modern coding data |
 | ISTA | Diagnostics and fault verification |
@@ -155,54 +157,11 @@ Standard PSdZData Lite alone is not sufficient for firmware flashing.
 
 An ICOM interface was not required for our tested conversion.
 
-## Firmware Package
+## Firmware requirements
 
-One of the biggest difficulties when converting an NBT Evo ID4 head unit is obtaining the correct programming dataset.
+The tested conversion used a reduced NBT Evo-specific March 2018 PSdZData programming dataset targeting F020-18-03-520 (NBTevo_N18032I).
 
-The successful conversion documented by this project used a reduced NBT Evo-specific March 2018 PSdZData package rather than a complete PSdZData installation.
-
-### Tested archive
-
-| Property | Value |
-|---|---|
-| Filename | NBT_EVO_ID4_TO_ID5_PSDZ.7z |
-| Compressed size | Approximately 6.20 GB |
-| Target I-Step | F020-18-03-520 |
-| Target firmware | NBTevo_N18032I |
-| Tested E-Sys version | 3.27.1 |
-| Status | Successfully tested on the hardware listed above |
-
-### Firmware availability
-
-The original working programming package has been preserved for reference, research and future testing.
-
-Proprietary firmware and programming datasets are not distributed by this project. Users must obtain their own legitimately sourced and appropriately licensed programming data.
-
-Rather than relying exclusively on temporary firmware download links, this project plans to develop an open-source extraction tool capable of generating reduced NBT Evo programming datasets from existing Full PSdZData archives.
-
-See the [Planned ID5/ID6 PSdZData Extractor](#planned-id5id6-psdzdata-extractor) section for further information.
-
-### SHA256 checksum
-
-```text
-
-1E64B84CA02D9664F8E88DC84EF9BF6A64DF9BF002705169F8B71D1DE4BCA65E
-
-```
-
-The checksum identifies the specific archived programming package used as our reference.
-
-Windows PowerShell:
-
-```powershell
-
-Get-FileHash -LiteralPath ".\NBT_EVO_ID4_TO_ID5_PSDZ.7z" -Algorithm SHA256
-
-```
-
-A matching checksum verifies archive integrity, not hardware compatibility.
-
-Independently reconstructed datasets may have different archive checksums. Individual file manifests will be used to validate future extractor-generated datasets.
+This project does not distribute proprietary firmware or programming datasets. The planned extractor will prepare datasets locally from user-supplied archives.
 
 ### Dataset organisation
 
@@ -348,7 +307,7 @@ The following workflow summarises the successful conversion.
 
 2. Obtain compatible programming data.
 
-3. Verify legitimate coding authorisation and feature entitlements.
+3. Confirm coding authorisation and feature entitlements.
 
 4. Back up the original FA, SVT, CAFD and available FSC data.
 

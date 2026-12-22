@@ -29,7 +29,7 @@ After completing the firmware flash:
 
 1. Expand the FA tree.
 2. Locate ZEITKRITERIUM.
-3. Change the value to 0717.
+3. Change the value to 0717 (July 2017). This temporary FA date selects newer coding rules for the converted head unit; it does not change the vehicle’s actual production date.
 4. Click Save.
 5. Save the modified FA as:
 
@@ -73,17 +73,17 @@ In our conversion, the initial VO coding attempt
 failed with a coding error; the underlying cause was not conclusively established.
 
 If coding succeeds and the CAFD can be read,
-continue only if the required authorisation is legitimate.
+continue to the display configuration.
 
 If coding fails, inspect the error before continuing.
 
 ## 5. Diagnose coding failure
 
-If VO coding fails, save the error and logs privately. Check the actual firmware inventory, CAFD mapping, active FA, tool/data compatibility and legitimate coding authorisation. Do not assume every coding error requires an unlock. Stop if the cause is unresolved.
+If VO coding fails, save the error and logs privately. Check the actual firmware inventory, CAFD mapping, active FA, tool/data compatibility and coding authorisation. Do not assume every coding error requires an unlock. Stop if the cause is unresolved.
 
-## 6. Obtain legitimate authorisation
+## 6. Coding authorisation (outside scope)
 
-Consult an appropriately authorised service provider if authorisation is required. No activation package, licence bypass or access-control circumvention procedure is provided here.
+If authorisation is required, stop and consult an authorised service provider. This guide does not cover obtaining coding authorisation or bypassing access controls.
 
 ## 7. Recheck the head unit
 
@@ -145,7 +145,7 @@ Restart E-Sys.
 Do not use the older March 2018 programming dataset
 with E-Sys 3.40.2 for this coding procedure.
 
-Use a legitimately obtained compatible FDL editor for readable parameter names. OpenLauncher was used during the project, but its use at the exact successful display-coding step was not independently established.
+Use a compatible FDL editor for readable parameter names. See [OpenLauncher](https://github.com/shamair28/OpenCAFDMap/releases/tag/v3.0.1) and Guide 01 for setup. The exact launcher version used during display coding was not recorded.
 
 ## 11. Read the new coding data
 

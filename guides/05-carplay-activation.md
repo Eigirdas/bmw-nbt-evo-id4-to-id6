@@ -51,7 +51,7 @@ CarPlay feature licence.
 
 ## 3. Open the FDL editor
 
-1. Launch E-Sys 3.40.2 through OpenLauncher.
+1. Launch E-Sys 3.40.2 through [OpenLauncher](https://github.com/shamair28/OpenCAFDMap/releases/tag/v3.0.1).
 2. Connect to the vehicle.
 3. Open Expert Mode > Coding.
 4. Click Read FA.
@@ -163,7 +163,7 @@ We experienced this exact issue on NBTevo_N18032I.
 Do not reflash the head unit or purchase another
 activation package solely because of this symptom.
 
-Only proceed with legitimate feature entitlement and independently authorised SSH access. The following configuration edit is not an activation method. If access requires bypassing a protection measure, stop.
+This configuration edit is not an activation method. Proceed only with authorised SSH access; stop if access requires bypassing a protection measure.
 
 ## 9. Fix white rectangle on fullscreen CarPlay
 
@@ -330,7 +330,7 @@ This changes only three values:
 | PhysicalWidth | 131 | 208 |
 | dstw | 800 | 1280 |
 
-Height remains 480.
+Height remains 480. `PhysicalWidth` is the configured physical width in millimetres. The value 208 is the widescreen profile used for the tested 1280 × 480 display, not a universal setting for other displays.
 
 Review the changes:
 
